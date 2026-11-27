@@ -1,0 +1,15 @@
+
+__pycache__/
+build/
+venv/
+env/
+output/
+
+*.pyc
+*.pyo
+*.pyd
+
+*.pdf
+*.zip
+*.rar
+*.rar4

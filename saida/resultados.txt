@@ -1,0 +1,100 @@
+
+20 fotos rotuladas -> 10 para TREINO e 10 para TESTE (divisão aleatorio, semente 42)
+  TREINO (k-NN aprende com estas): 13.jpg (#5), 14.jpg (#6), 15.jpg (#7), 18.jpg (#10), 20.jpg (#13), 3.jpg (#14), 4.jpg (#15), 5.jpg (#16), 8.jpg (#19), 9.jpg (#20)
+  TESTE  (avaliação dos resultados): 1.jpg (#1), 10.jpg (#2), 11.jpg (#3), 12.jpg (#4), 16.jpg (#8), 17.jpg (#9), 19.jpg (#11), 2.jpg (#12), 6.jpg (#17), 7.jpg (#18)
+  Obs.: '#N' = posição da foto em ordem alfabética do nome.
+
+=== Detector: watershed ===
+  k-NN: k=7, pesos=distance, acurácia CV (treino)=86.3%, 94 moedas de treino {5: 4, 10: 37, 25: 34, 50: 7, 100: 12}
+  Conjunto de TESTE (10 imagens):
+    acerto na contagem (exata): 60.0%   erro médio |n_det - n_real|: 0.60
+    recall/precisão da detecção: 94.1% / 100.0%
+    acerto do valor (moedas detectadas): 77.9%   (sobre todas as reais: 73.3%)
+    erro médio do total: 0.65 R$  (24.5%)
+  Matriz de confusão (teste):
+    real \ prev |      0.05      0.10      0.25      0.50      1.00   perdida
+    -------------------------------------------------------------------------
+            0.05 |         0         3         3         1         0         0
+            0.10 |         0        35         0         0         0         1
+            0.25 |         0         3        30         1         0         1
+            0.50 |         0         1         1         0         2         4
+            1.00 |         0         1         1         4         9         0
+       sem moeda |         0         0         0         0         0         0
+  Acerto por valor (teste):
+    R$ 0,05: 0/7 corretas (0.0%), 0 não detectadas
+    R$ 0,10: 35/36 corretas (97.2%), 1 não detectadas
+    R$ 0,25: 30/35 corretas (85.7%), 1 não detectadas
+    R$ 0,50: 0/8 corretas (0.0%), 4 não detectadas
+    R$ 1,00: 9/15 corretas (60.0%), 0 não detectadas
+  Por imagem (teste):  imagem | reais | detectadas | total real | total previsto | erro
+    1.jpg                     13   13      R$ 4,05      R$ 4,25   +0.20 R$
+    10.jpg                     7    7      R$ 3,50      R$ 3,10   -0.40 R$
+    11.jpg                    13   13      R$ 4,05      R$ 2,95   -1.10 R$
+    12.jpg                     7    7      R$ 3,50      R$ 3,25   -0.25 R$
+    16.jpg                    13   12      R$ 4,05      R$ 3,10   -0.95 R$
+    17.jpg                     5    5      R$ 1,85      R$ 1,05   -0.80 R$
+    19.jpg                    13   10      R$ 4,05      R$ 3,40   -0.65 R$
+    2.jpg                     12   11      R$ 3,05      R$ 2,75   -0.30 R$
+    6.jpg                      9    9      R$ 1,30      R$ 2,00   +0.70 R$
+    7.jpg                      9    8      R$ 2,30      R$ 1,20   -1.10 R$
+
+=== Detector: hough ===
+  k-NN: k=3, pesos=distance, acurácia CV (treino)=87.3%, 94 moedas de treino {5: 4, 10: 37, 25: 34, 50: 7, 100: 12}
+  Conjunto de TESTE (10 imagens):
+    acerto na contagem (exata): 90.0%   erro médio |n_det - n_real|: 0.10
+    recall/precisão da detecção: 100.0% / 99.0%
+    acerto do valor (moedas detectadas): 74.3%   (sobre todas as reais: 74.3%)
+    erro médio do total: 0.75 R$  (26.4%)
+  Matriz de confusão (teste):
+    real \ prev |      0.05      0.10      0.25      0.50      1.00   perdida
+    -------------------------------------------------------------------------
+            0.05 |         0         3         3         1         0         0
+            0.10 |         5        31         0         0         0         0
+            0.25 |         0         2        32         1         0         0
+            0.50 |         0         1         1         3         3         0
+            1.00 |         0         0         3         3         9         0
+       sem moeda |         0         0         0         0         1         0
+  Acerto por valor (teste):
+    R$ 0,05: 0/7 corretas (0.0%), 0 não detectadas
+    R$ 0,10: 31/36 corretas (86.1%), 0 não detectadas
+    R$ 0,25: 32/35 corretas (91.4%), 0 não detectadas
+    R$ 0,50: 3/8 corretas (37.5%), 0 não detectadas
+    R$ 1,00: 9/15 corretas (60.0%), 0 não detectadas
+  Por imagem (teste):  imagem | reais | detectadas | total real | total previsto | erro
+    1.jpg                     13   13      R$ 4,05      R$ 4,60   +0.55 R$
+    10.jpg                     7    7      R$ 3,50      R$ 3,50   +0.00 R$
+    11.jpg                    13   13      R$ 4,05      R$ 2,45   -1.60 R$
+    12.jpg                     7    7      R$ 3,50      R$ 2,75   -0.75 R$
+    16.jpg                    13   13      R$ 4,05      R$ 4,45   +0.40 R$
+    17.jpg                     5    5      R$ 1,85      R$ 1,35   -0.50 R$
+    19.jpg                    13   13      R$ 4,05      R$ 3,25   -0.80 R$
+    2.jpg                     12   13      R$ 3,05      R$ 4,65   +1.60 R$
+    6.jpg                      9    9      R$ 1,30      R$ 2,00   +0.70 R$
+    7.jpg                      9    9      R$ 2,30      R$ 1,70   -0.60 R$
+
+=== Casos de falha (conjunto de teste) ===
+  [watershed] 10 de 10 imagens com algum erro
+    1.jpg: valor trocado: 0.50->1.00, 1.00->0.50, 0.05->0.25; erro no total +0.20 R$
+    10.jpg: valor trocado: 1.00->0.10, 0.50->1.00; erro no total -0.40 R$
+    11.jpg: valor trocado: 0.50->0.10, 0.05->0.10, 1.00->0.25; erro no total -1.10 R$
+    12.jpg: valor trocado: 0.50->0.25; erro no total -0.25 R$
+    16.jpg: contagem 12 em vez de 13; 1 moeda(s) não detectada(s) (sombra/reflexo/junção com outra moeda?); valor trocado: 0.05->0.10, 1.00->0.50; erro no total -0.95 R$
+    17.jpg: valor trocado: 0.25->0.10, 0.25->0.10, 1.00->0.50; erro no total -0.80 R$
+    19.jpg: contagem 10 em vez de 13; 3 moeda(s) não detectada(s) (sombra/reflexo/junção com outra moeda?); valor trocado: 0.05->0.25; erro no total -0.65 R$
+    2.jpg: contagem 11 em vez de 12; 1 moeda(s) não detectada(s) (sombra/reflexo/junção com outra moeda?); valor trocado: 0.05->0.25; erro no total -0.30 R$
+    6.jpg: valor trocado: 0.25->0.50, 0.05->0.50; erro no total +0.70 R$
+    7.jpg: contagem 8 em vez de 9; 1 moeda(s) não detectada(s) (sombra/reflexo/junção com outra moeda?); valor trocado: 0.05->0.10, 0.25->0.10, 1.00->0.50; erro no total -1.10 R$
+  [hough] 9 de 10 imagens com algum erro
+    1.jpg: valor trocado: 0.10->0.05, 0.10->0.05, 0.05->0.25, 0.10->0.05, 0.50->1.00; erro no total +0.55 R$
+    11.jpg: valor trocado: 1.00->0.50, 0.05->0.10, 0.50->0.10, 1.00->0.25; erro no total -1.60 R$
+    12.jpg: valor trocado: 1.00->0.25; erro no total -0.75 R$
+    16.jpg: valor trocado: 0.25->0.10, 0.05->0.10, 0.50->1.00; erro no total +0.40 R$
+    17.jpg: valor trocado: 1.00->0.50; erro no total -0.50 R$
+    19.jpg: valor trocado: 0.05->0.25, 1.00->0.25, 0.50->0.25; erro no total -0.80 R$
+    2.jpg: contagem 13 em vez de 12; 1 detecção(ões) falsa(s) (sombra/objeto?); valor trocado: 0.05->0.25, 0.10->0.05, 0.10->0.05, 0.50->1.00; erro no total +1.60 R$
+    6.jpg: valor trocado: 0.05->0.50, 0.25->0.50; erro no total +0.70 R$
+    7.jpg: valor trocado: 1.00->0.50, 0.05->0.10, 0.25->0.10; erro no total -0.60 R$
+  Veja as imagens anotadas em saida/anotadas/<detector>/ para identificar a causa (reflexo, sombra, sobreposição).
+
+Detector escolhido para a prova solo: watershed
+Imagens anotadas, matrizes e CSVs salvos em: C:\Users\marqu\Downloads\moedas\moedas\saida
