@@ -10,6 +10,7 @@ por Hough, descritores de região e cor (HSV) e classificação do valor com k-N
 1. Tire as ~20 fotos (câmera sempre na mesma altura) e coloque em `images/`.
 2. **Calibre a faixa de raio**: `python main.py --debug images/foto01.jpg` mostra os raios (em px, na
    largura padrão de 1000 px) detectados. Ajuste `RAIO_MIN` e `RAIO_MAX` em `config.py`.
+   
    (é possível trabalhar com os valores padrão)
 3. **Rotule**: `python rotular.py`. O Watershed propõe as moedas; você confere/corrige na janela
    (teclas no topo da janela e no cabeçalho do arquivo). Gera `images/fotoXX.csv` com `x, y, raio, valor_centavos`.
@@ -39,3 +40,7 @@ salva em `saida/split.json` e `saida/resultados.txt` exatamente quais fotos fora
 `config.py` parâmetros · `util.py` E/S e desenho · `gt.py` gabarito · `segmentacao.py` Watershed ·
 `hough.py` Hough · `descritores.py` características · `classificador.py` k-NN ·
 `avaliacao.py` métricas · `pipeline.py` orquestração · `prova_solo.py` demo · `rotular.py` gabarito · `main.py` CLI
+
+## Imagens
+<img src="./assets/Rotulando.png"  width="746" height="504">
+`Rotulando`
