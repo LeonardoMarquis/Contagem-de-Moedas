@@ -41,6 +41,4 @@ salva em `saida/split.json` e `saida/resultados.txt` exatamente quais fotos fora
 `hough.py` Hough · `descritores.py` características · `classificador.py` k-NN ·
 `avaliacao.py` métricas · `pipeline.py` orquestração · `prova_solo.py` demo · `rotular.py` gabarito · `main.py` CLI
 
-## Imagens
-<img src="./assets/Rotulando.png"  width="746" height="504">
-`Rotulando`
+
