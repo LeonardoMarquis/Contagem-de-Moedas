@@ -9,7 +9,6 @@ output/
 *.pyo
 *.pyd
 
-*.pdf
 *.zip
 *.rar
 *.rar4
